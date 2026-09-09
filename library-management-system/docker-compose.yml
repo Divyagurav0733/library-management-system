@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: changeme123
+      MYSQL_DATABASE: catalogdb
+      MYSQL_USER: catalogadmin
+      MYSQL_PASSWORD: changeme123
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: membershipdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: changeme123
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  catalog-service:
+    build: ./catalog-service
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    environment:
+      PORT: 4000
+      DB_HOST: mysql-db
+      DB_PORT: 3306
+      DB_NAME: catalogdb
+      DB_USER: catalogadmin
+      DB_PASS: changeme123
+    ports:
+      - "4000:4000"
+
+  membership-service:
+    build: ./membership-service
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    environment:
+      PORT: 5000
+      DB_HOST: postgres-db
+      DB_PORT: 5432
+      DB_NAME: membershipdb
+      DB_USER: postgres
+      DB_PASS: changeme123
+    ports:
+      - "5000:5000"
+
+  api-gateway:
+    build: ./api-gateway
+    depends_on:
+      - catalog-service
+      - membership-service
+    environment:
+      PORT: 8080
+      CATALOG_SERVICE_URL: http://catalog-service:4000
+      MEMBERSHIP_SERVICE_URL: http://membership-service:5000
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - api-gateway
+    environment:
+      GATEWAY_URL: http://localhost:8080
+    ports:
+      - "8081:80"
