@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Library Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>📚 Library Management System</h1></header>
+
+  <main>
+    <section class="card">
+      <h2>Add a Book (Staff)</h2>
+      <input id="title" placeholder="Book title">
+      <input id="author" placeholder="Author">
+      <input id="isbn" placeholder="ISBN (optional)">
+      <input id="copies" type="number" min="1" value="1" placeholder="Total copies">
+      <button onclick="addBook()">Add Book</button>
+    </section>
+
+    <section class="card">
+      <h2>Book Catalog</h2>
+      <div id="books"></div>
+    </section>
+
+    <section class="card">
+      <h2>Register Member</h2>
+      <input id="memberName" placeholder="Member name">
+      <input id="memberEmail" placeholder="Email (optional)">
+      <button onclick="addMember()">Register Member</button>
+      <div id="members"></div>
+    </section>
+
+    <section class="card">
+      <h2>Borrow a Book</h2>
+      <input id="borrowMemberId" type="number" placeholder="Member ID">
+      <input id="borrowBookId" type="number" placeholder="Book ID">
+      <input id="borrowBookTitle" placeholder="Book title">
+      <button onclick="borrowBook()">Borrow</button>
+    </section>
+
+    <section class="card">
+      <h2>Borrowing Records</h2>
+      <div id="records"></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

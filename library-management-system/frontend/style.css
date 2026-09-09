@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; }
+header { background: #1a5632; color: white; padding: 1rem 2rem; }
+main { max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+.card { background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+input { width: 100%; padding: 0.6rem; margin: 0.4rem 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+button { background: #1a5632; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer; }
+button:hover { background: #227a41; }
+.row { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.6rem 0; }
